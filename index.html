@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Người Đặc Biệt ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sweet-pink: #ff758c;
+            --deep-love: #ff7eb3;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden;
+        }
+
+        /* 1. HIỆU ỨNG TIM BAY NỀN */
+        .bg-heart {
+            position: fixed; top: -10%; color: rgba(255, 117, 140, 0.3);
+            user-select: none; z-index: 0; animation: fall linear infinite;
+        }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        /* 2. CONTAINER CHÍNH */
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 30px; border-radius: 30px;
+            width: 90%; max-width: 450px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            z-index: 10; text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; color: #d63031; font-size: 2.8rem; margin-bottom: 15px; }
+        p { color: #444; font-size: 1.1rem; line-height: 1.6; margin-bottom: 25px; }
+
+        /* 3. NÚT BẤM VUI NHỘN */
+        .btn-group { display: flex; justify-content: center; gap: 20px; position: relative; min-height: 60px; }
+        button {
+            padding: 12px 30px; border: none; border-radius: 50px;
+            cursor: pointer; font-weight: 600; font-size: 1rem; transition: 0.3s;
+        }
+        .btn-yes { background: var(--sweet-pink); color: white; box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4); }
+        .btn-no { background: #95a5a6; color: white; position: absolute; transition: 0.1s; }
+
+        /* 4. PHOTO ALBUM */
+        .album { display: none; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 20px 0; }
+        .photo {
+            width: 100%; height: 120px; background: #eee; border-radius: 15px;
+            object-fit: cover; border: 3px solid white;
+            transform: rotate(var(--r)); transition: 0.3s;
+        }
+        .photo:hover { transform: rotate(0deg) scale(1.1); z-index: 5; }
+
+        /* 5. LỜI CHÚC CUỐI */
+        #finalContent { display: none; }
+        .typing { border-right: 3px solid var(--sweet-pink); white-space: pre-wrap; display: inline-block; }
+
+        /* 6. PHÁO HOA TIM */
+        .firework {
+            position: absolute; pointer-events: none;
+            animation: explode 1s ease-out forwards;
+        }
+        @keyframes explode {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <div id="step1">
+            <h1>Chào [Tên Crush]! ✨</h1>
+            <p>Hôm nay là một ngày đặc biệt, nhưng tớ có một điều này thắc mắc... Cậu có đang rảnh để nhận một món quà nhỏ từ tớ không?</p>
+            <div class="btn-group">
+                <button class="btn-yes" onclick="goStep2()">Tớ rảnh chứ!</button>
+                <button class="btn-no" id="noBtn" onmouseover="moveNo()">Không nha</button>
+            </div>
+        </div>
+
+        <div id="step2" style="display: none;">
+            <h1>Cậu chắc chứ? 🫢</h1>
+            <p>Món quà này chứa đựng 100% sự chân thành, xem xong không được ngô nghê đâu nhé!</p>
+            <button class="btn-yes" onclick="showFinal()">Ok, xem luôn!</button>
+        </div>
+
+        <div id="finalContent">
+            <h1>Happy Birthday! 🎂</h1>
+            <div class="album" id="album">
+                <img src="https://via.placeholder.com/150" class="photo" style="--r: -5deg">
+                <img src="https://via.placeholder.com/150" class="photo" style="--r: 5deg">
+                <img src="https://via.placeholder.com/150" class="photo" style="--r: -3deg">
+                <img src="https://via.placeholder.com/150" class="photo" style="--r: 4deg">
+            </div>
+            <p id="wishText" class="typing"></p>
+            <p style="font-size: 0.9rem; color: var(--sweet-pink); margin-top: 15px;">- Từ một người luôn đứng từ xa nhìn cậu -</p>
+        </div>
+    </div>
+
+    <audio id="audio" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+
+    <script>
+        const nameCrush = "Lan Anh"; // <--- THAY TÊN CRUSH
+        const loiChuc = `Chúc mừng sinh nhật ${nameCrush}! 
+Cậu biết không, thế giới này trở nên dễ thương hơn rất nhiều từ khi có cậu. Chúc cậu tuổi mới luôn cười thật nhiều, vì nụ cười của cậu là điều đẹp nhất tớ từng thấy. Mong rằng tớ sẽ có cơ hội cùng cậu đón thêm nhiều sinh nhật nữa. Sinh nhật thật vui vẻ nhé! ❤️`;
+
+        // Tạo tim bay nền
+        function createBgHearts() {
+            for(let i=0; i<20; i++) {
+                let heart = document.createElement('div');
+                heart.className = 'bg-heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+                heart.style.delay = Math.random() * 5 + 's';
+                document.body.appendChild(heart);
+            }
+        }
+        createBgHearts();
+
+        // Nút bấm chạy trốn
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * 200 - 100;
+            const y = Math.random() * 200 - 100;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function goStep2() {
+            document.getElementById('step1').style.display = 'none';
+            document.getElementById('step2').style.display = 'block';
+            createExplosion();
+        }
+
+        function showFinal() {
+            document.getElementById('step2').style.display = 'none';
+            document.getElementById('finalContent').style.display = 'block';
+            document.getElementById('album').style.display = 'grid';
+            document.getElementById('audio').play();
+            
+            // Hiệu ứng gõ chữ
+            let i = 0;
+            function typing() {
+                if (i < loiChuc.length) {
+                    document.getElementById('wishText').innerHTML += loiChuc.charAt(i);
+                    i++;
+                    setTimeout(typing, 60);
+                }
+            }
+            typing();
+            setInterval(createExplosion, 1000);
+        }
+
+        // Hiệu ứng pháo hoa tim
+        function createExplosion() {
+            for(let i=0; i<10; i++) {
+                const firework = document.createElement('div');
+                firework.innerHTML = '❤️';
+                firework.className = 'firework';
+                firework.style.left = Math.random() * 100 + 'vw';
+                firework.style.top = Math.random() * 100 + 'vh';
+                firework.style.color = `hsl(${Math.random() * 360}, 100%, 70%)`;
+                document.body.appendChild(firework);
+                setTimeout(() => firework.remove(), 1000);
+            }
+        }
+    </script>
+</body>
+</html>
